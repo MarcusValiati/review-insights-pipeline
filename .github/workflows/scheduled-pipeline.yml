@@ -1,0 +1,27 @@
+name: scheduled-pipeline
+
+# Runs the incremental pipeline (enrich new reviews -> rebuild view -> business questions).
+# Manual trigger by default. To run it daily, set the secrets below and uncomment "schedule".
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 9 * * *"   # every day at 09:00 UTC
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      GOOGLE_CLOUD_PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+      BQ_DATASET: review_insights
+      GEMINI_MODEL: gemini-3.5-flash-lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+      - run: python run_pipeline.py run --n 100
