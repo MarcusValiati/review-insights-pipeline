@@ -1,0 +1,69 @@
+{
+  "n_evaluated": 620,
+  "n_baseline_training": 40021,
+  "llm": {
+    "accuracy": 0.823,
+    "macro_f1": 0.66,
+    "confusion_matrix": {
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "rows_true_cols_pred": [
+        [
+          148,
+          5,
+          6
+        ],
+        [
+          31,
+          14,
+          12
+        ],
+        [
+          22,
+          34,
+          348
+        ]
+      ]
+    }
+  },
+  "tfidf_baseline": {
+    "accuracy": 0.785,
+    "macro_f1": 0.663,
+    "confusion_matrix": {
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "rows_true_cols_pred": [
+        [
+          132,
+          21,
+          6
+        ],
+        [
+          20,
+          24,
+          13
+        ],
+        [
+          14,
+          59,
+          331
+        ]
+      ]
+    }
+  },
+  "topic_distribution": {
+    "delivery": 225,
+    "praise": 181,
+    "wrong_product": 83,
+    "product_quality": 70,
+    "customer_service": 34,
+    "price": 16,
+    "other": 11
+  }
+}

@@ -56,7 +56,37 @@ Data: the public [Brazilian E-Commerce dataset by Olist](https://www.kaggle.com/
 
 ## Evaluation
 
-<!-- RESULTS -->
+Model `gemini-3.5-flash-lite`, 620 reviews enriched, evaluated on 2026-12-02.
+
+**Pipeline**
+
+| Metric | Value |
+|---|---|
+| Reviews enriched | 620 (0 failed) |
+| LLM requests | 31 (20 reviews per request) |
+| Tokens per review | ~85 input, ~87 output |
+| Transient API errors (503) | 2, both recovered automatically by the retry logic |
+
+**Quality**
+
+| Task | Gemini (zero-shot) | TF-IDF + logistic regression (trained on 40,021 reviews) |
+|---|---|---|
+| Sentiment vs. star rating: accuracy | **0.823** | 0.785 |
+| Sentiment vs. star rating: macro-F1 | 0.660 | 0.663 |
+| Topic accuracy (50 hand-labeled reviews) | **0.90** | not possible without labeled data |
+
+Takeaways: with no labeled examples, Gemini matches a supervised baseline trained on 40k reviews on
+sentiment, and it also extracts topic, urgency and a summary, which the baseline cannot do. The weak
+spot is the neutral class (25% recall): many 4-star reviews have a lukewarm text, so part of the error
+comes from the star-based label itself. For sentiment alone, the classic model would be the cheaper choice.
+
+**Business findings**
+
+- "Wrong product / not as advertised" is the top complaint (38% of negative reviews) and has the lowest
+  average rating (1.98 stars): a catalog and seller problem, not a logistics one.
+- Delivery is the second (36% of negative reviews).
+- Customers in RJ complain about delivery more than twice as often as in SP (19.4% vs. 8.8% of reviews).
+  With 93 reviews from RJ this is an indication worth investigating with more data, not a conclusion.
 
 Sentiment is checked against the customer's own star rating (1–2 negative, 3 neutral, 4–5 positive),
 a free but noisy label: a 3-star review can be written in a clearly negative tone. The baseline is a
